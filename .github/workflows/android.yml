@@ -1,0 +1,46 @@
+name: Compilar APK Android
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: # Permite compilar manualmente desde la pestaña Actions
+
+jobs:
+  build:
+    name: Compilar APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Apache Cordova y dependencias
+        run: |
+          npm install -g cordova
+          npm install || true
+
+      - name: Agregar plataforma Android
+        run: cordova platform add android
+
+      - name: Compilar APK de Android
+        run: cordova build android
+
+      - name: Subir APK a Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: noxnotes-apk
+          path: platforms/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 7
