@@ -1,13 +1,30 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.tuusuario.noxnotes" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="com.fernando.noxnotes" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>NoxNotes</name>
     <description>
-        A sample Apache Cordova application that responds to the deviceready event.
+        Mi aplicación personal de gestión y registro de notas.
     </description>
-    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
-        Apache Cordova Team
+    <author email="tu-correo@ejemplo.com" href="https://github.com/fernandonavarro8700-cyber">
+        Fernando Navarro
     </author>
+    
     <content src="index.html" />
+    <access origin="*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
+    
+    <!-- Preferencias visuales generales -->
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="false" />
+    
+    <!-- Configuración exclusiva de Android -->
+    <platform name="android">
+        <icon src="res/icon.png" />
+        
+        <preference name="AndroidWindowSplashScreenBackground" value="#121212" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/splash.png" />
+        <preference name="SplashScreenDelay" value="2500" />
+        <preference name="ShowSplashScreen" value="true" />
+        <preference name="FadeSplashScreen" value="true" />
+    </platform>
 </widget>
