@@ -1,0 +1,3 @@
+<script src="cordova.js"></script>
+    <script src="index.js"></script>
+</body>
